@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Nova Login | Modern Login UI</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        /* =====================================
+           RESET & GLOBAL STYLES
+        ====================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+
+            min-height: 100vh;
+
+            color: #ffffff;
+
+            background:
+                radial-gradient(
+                    circle at 10% 20%,
+                    rgba(59, 130, 246, 0.35),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(168, 85, 247, 0.35),
+                    transparent 30%
+                ),
+                linear-gradient(
+                    135deg,
+                    #080b1a,
+                    #111827,
+                    #1e1b4b,
+                    #312e81
+                );
+
+            background-attachment: fixed;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+
+        /* =====================================
+           NAVIGATION BAR
+        ====================================== */
+
+        header {
+            width: 100%;
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            z-index: 1000;
+
+            background:
+                rgba(8, 11, 26, 0.75);
+
+            backdrop-filter: blur(15px);
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar {
+            width: 90%;
+
+            max-width: 1200px;
+
+            margin: auto;
+
+            height: 75px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-size: 24px;
+
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 42px;
+
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #3b82f6,
+                    #8b5cf6
+                );
+
+            box-shadow:
+                0 8px 25px
+                rgba(99, 102, 241, 0.4);
+        }
+
+        .logo span {
+            background:
+                linear-gradient(
+                    90deg,
+                    #60a5fa,
+                    #c084fc
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+
+            align-items: center;
+
+            gap: 30px;
+
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #dbeafe;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #93c5fd;
+        }
+
+        .nav-button {
+            padding: 10px 20px;
+
+            border-radius: 25px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #3b82f6,
+                    #8b5cf6
+                );
+
+            color: white !important;
+
+            box-shadow:
+                0 5px 20px
+                rgba(99, 102, 241, 0.3);
+        }
+
+
+        /* =====================================
+           MAIN LOGIN SECTION
+        ====================================== */
+
+        .login-section {
+            min-height: 100vh;
+
+            padding:
+                120px 20px
+                70px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+        .login-wrapper {
+            width: 100%;
+
+            max-width: 1050px;
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.15);
+
+            border-radius: 30px;
+
+            overflow: hidden;
+
+            backdrop-filter: blur(20px);
+
+            box-shadow:
+                0 30px 80px
+                rgba(0, 0, 0, 0.35);
+        }
+
+
+        /* =====================================
+           LEFT INFORMATION PANEL
+        ====================================== */
+
+        .welcome-panel {
+            padding: 60px 50px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(37, 99, 235, 0.35),
+                    rgba(124, 58, 237, 0.35)
+                );
+        }
+
+        .welcome-panel::before {
+            content: "";
+
+            width: 250px;
+
+            height: 250px;
+
+            position: absolute;
+
+            top: -100px;
+
+            right: -100px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(96, 165, 250, 0.2);
+        }
+
+        .welcome-panel::after {
+            content: "";
+
+            width: 180px;
+
+            height: 180px;
+
+            position: absolute;
+
+            bottom: -80px;
+
+            left: -70px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(192, 132, 252, 0.2);
+        }
+
+        .welcome-icon {
+            width: 70px;
+
+            height: 70px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 20px;
+
+            margin-bottom: 25px;
+
+            font-size: 30px;
+
+            background:
+                rgba(255, 255, 255, 0.12);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.2);
+
+            position: relative;
+
+            z-index: 1;
+        }
+
+        .welcome-panel h1 {
+            font-size: 42px;
+
+            line-height: 1.2;
+
+            margin-bottom: 20px;
+
+            position: relative;
+
+            z-index: 1;
+        }
+
+        .welcome-panel h1 span {
+            color: #93c5fd;
+        }
+
+        .welcome-panel p {
+            color: #dbeafe;
+
+            line-height: 1.8;
+
+            font-size: 15px;
+
+            max-width: 420px;
+
+            position: relative;
+
+            z-index: 1;
+        }
+
+        .welcome-features {
+            margin-top: 30px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 15px;
+
+            position: relative;
+
+            z-index: 1;
+        }
+
+        .feature {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color: #e0e7ff;
+
+            font-size: 14px;
+        }
+
+        .feature i {
+            width: 28px;
+
+            height: 28px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255, 255, 255, 0.15);
+
+            color: #93c5fd;
+
+            font-size: 12px;
+        }
+
+
+        /* =====================================
+           LOGIN PANEL
+        ====================================== */
+
+        .login-panel {
+            padding: 55px 50px;
+
+            background:
+                rgba(15, 23, 42, 0.65);
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+        }
+
+        .login-heading {
+            margin-bottom: 30px;
+        }
+
+        .login-heading h2 {
+            font-size: 32px;
+
+            margin-bottom: 8px;
+        }
+
+        .login-heading p {
+            color: #94a3b8;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================
+           FLOATING LABEL INPUT
+        ====================================== */
+
+        .input-group {
+            position: relative;
+
+            margin-bottom: 25px;
+        }
+
+        .input-group input {
+            width: 100%;
+
+            height: 58px;
+
+            padding:
+                20px 48px 5px;
+
+            border:
+                1px solid
+                rgba(148, 163, 184, 0.3);
+
+            border-radius: 12px;
+
+            outline: none;
+
+            color: white;
+
+            font-size: 15px;
+
+            background:
+                rgba(255, 255, 255, 0.05);
+
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #60a5fa;
+
+            background:
+                rgba(59, 130, 246, 0.08);
+
+            box-shadow:
+                0 0 0 4px
+                rgba(59, 130, 246, 0.1);
+        }
+
+        .input-group label {
+            position: absolute;
+
+            left: 48px;
+
+            top: 19px;
+
+            color: #94a3b8;
+
+            font-size: 15px;
+
+            pointer-events: none;
+
+            transition: 0.3s;
+
+            background: transparent;
+        }
+
+        /* Floating label when input is focused */
+        .input-group input:focus + label,
+
+        /* Floating label when input contains text */
+        .input-group input:not(:placeholder-shown) + label {
+            top: 6px;
+
+            left: 47px;
+
+            font-size: 11px;
+
+            color: #60a5fa;
+
+            font-weight: 600;
+        }
+
+        .input-icon {
+            position: absolute;
+
+            left: 17px;
+
+            top: 21px;
+
+            color: #64748b;
+
+            font-size: 16px;
+
+            transition: 0.3s;
+        }
+
+        .input-group input:focus ~ .input-icon {
+            color: #60a5fa;
+        }
+
+        .password-icon {
+            position: absolute;
+
+            right: 17px;
+
+            top: 21px;
+
+            color: #64748b;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .password-icon:hover {
+            color: #93c5fd;
+        }
+
+
+        /* =====================================
+           OPTIONS
+        ====================================== */
+
+        .login-options {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+
+            font-size: 13px;
+        }
+
+        .remember {
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #94a3b8;
+
+            cursor: pointer;
+        }
+
+        .remember input {
+            accent-color: #6366f1;
+
+            width: 15px;
+
+            height: 15px;
+        }
+
+        .forgot-password {
+            color: #60a5fa;
+
+            transition: 0.3s;
+        }
+
+        .forgot-password:hover {
+            color: #c084fc;
+
+            text-decoration: underline;
+        }
+
+
+        /* =====================================
+           LOGIN BUTTON
+        ====================================== */
+
+        .login-button {
+            width: 100%;
+
+            height: 55px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            cursor: pointer;
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #2563eb,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 10px 25px
+                rgba(79, 70, 229, 0.3);
+
+            transition: 0.3s;
+        }
+
+        .login-button:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 15px 35px
+                rgba(79, 70, 229, 0.45);
+        }
+
+        .login-button i {
+            margin-left: 8px;
+        }
+
+
+        /* =====================================
+           DIVIDER
+        ====================================== */
+
+        .divider {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin: 28px 0;
+
+            color: #64748b;
+
+            font-size: 12px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+
+            flex: 1;
+
+            height: 1px;
+
+            background:
+                rgba(148, 163, 184, 0.2);
+        }
+
+
+        /* =====================================
+           SOCIAL LOGIN
+        ====================================== */
+
+        .social-login {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 12px;
+        }
+
+        .social-button {
+            height: 48px;
+
+            border:
+                1px solid
+                rgba(148, 163, 184, 0.25);
+
+            border-radius: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 9px;
+
+            color: #cbd5e1;
+
+            font-size: 13px;
+
+            background:
+                rgba(255, 255, 255, 0.04);
+
+            transition: 0.3s;
+        }
+
+        .social-button:hover {
+            background:
+                rgba(255, 255, 255, 0.1);
+
+            border-color:
+                rgba(147, 197, 253, 0.5);
+
+            transform: translateY(-2px);
+        }
+
+        .google-icon {
+            color: #ef4444;
+        }
+
+        .github-icon {
+            color: #f8fafc;
+        }
+
+
+        /* =====================================
+           SIGN UP
+        ====================================== */
+
+        .signup-text {
+            text-align: center;
+
+            margin-top: 28px;
+
+            color: #94a3b8;
+
+            font-size: 13px;
+        }
+
+        .signup-text a {
+            color: #60a5fa;
+
+            font-weight: 600;
+
+            margin-left: 5px;
+        }
+
+        .signup-text a:hover {
+            color: #c084fc;
+
+            text-decoration: underline;
+        }
+
+
+        /* =====================================
+           FOOTER
+        ====================================== */
+
+        footer {
+            padding: 25px 20px;
+
+            text-align: center;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            border-top:
+                1px solid
+                rgba(255, 255, 255, 0.08);
+
+            background:
+                rgba(8, 11, 26, 0.5);
+        }
+
+        .social-icons {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 18px;
+
+            margin-bottom: 12px;
+        }
+
+        .social-icons a {
+            width: 35px;
+
+            height: 35px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            color: #cbd5e1;
+
+            background:
+                rgba(255, 255, 255, 0.06);
+
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #3b82f6,
+                    #8b5cf6
+                );
+
+            transform: translateY(-3px);
+        }
+
+
+        /* =====================================
+           TABLET RESPONSIVE
+        ====================================== */
+
+        @media (max-width: 900px) {
+
+            .login-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-panel {
+                padding: 45px;
+
+                text-align: center;
+
+                align-items: center;
+            }
+
+            .welcome-panel p {
+                max-width: 600px;
+            }
+
+            .welcome-features {
+                align-items: flex-start;
+            }
+
+        }
+
+
+        /* =====================================
+           MOBILE RESPONSIVE
+        ====================================== */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                width: 92%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .login-section {
+                padding:
+                    100px 15px
+                    40px;
+            }
+
+            .welcome-panel {
+                padding: 40px 25px;
+            }
+
+            .welcome-panel h1 {
+                font-size: 32px;
+            }
+
+            .login-panel {
+                padding: 40px 25px;
+            }
+
+            .login-heading h2 {
+                font-size: 27px;
+            }
+
+            .social-login {
+                grid-template-columns: 1fr;
+            }
+
+            .login-options {
+                font-size: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         NAVIGATION
+    ====================================== -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <a href="#" class="logo">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <span>Nova</span>
+
+            </a>
+
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="#">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        Features
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        About
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        Contact
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#" class="nav-button">
+                        Sign Up
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================
+         LOGIN SECTION
+    ====================================== -->
+
+    <main class="login-section">
+
+        <div class="login-wrapper">
+
+
+            <!-- LEFT PANEL -->
+
+            <section class="welcome-panel">
+
+                <div class="welcome-icon">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                </div>
+
+                <h1>
+                    Welcome<br>
+                    <span>Back!</span>
+                </h1>
+
+                <p>
+                    Sign in to your account and continue your
+                    journey with Nova. Your secure digital
+                    experience starts here.
+                </p>
+
+
+                <div class="welcome-features">
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Secure and protected login
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-bolt"></i>
+
+                        <span>
+                            Fast and simple access
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-user-shield"></i>
+
+                        <span>
+                            Your privacy matters to us
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- LOGIN FORM PANEL -->
+
+            <section class="login-panel">
+
+
+                <div class="login-heading">
+
+                    <h2>
+                        Sign In
+                    </h2>
+
+                    <p>
+                        Enter your details to access your account.
+                    </p>
+
+                </div>
+
+
+                <!-- EMAIL FLOATING LABEL -->
+
+                <form>
+
+
+                    <div class="input-group">
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder=" "
+                            required
+                        >
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <i class="fa-solid fa-envelope input-icon"></i>
+
+                    </div>
+
+
+                    <!-- PASSWORD FLOATING LABEL -->
+
+                    <div class="input-group">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder=" "
+                            required
+                        >
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <i class="fa-solid fa-lock input-icon"></i>
+
+                        <i class="fa-solid fa-eye password-icon"></i>
+
+                    </div>
+
+
+                    <!-- LOGIN OPTIONS -->
+
+                    <div class="login-options">
+
+                        <label class="remember">
+
+                            <input
+                                type="checkbox"
+                            >
+
+                            Remember me
+
+                        </label>
+
+
+                        <a href="#"
+                           class="forgot-password">
+
+                            Forgot Password?
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- LOGIN BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="login-button"
+                    >
+
+                        Sign In
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+
+                    <!-- DIVIDER -->
+
+                    <div class="divider">
+
+                        OR CONTINUE WITH
+
+                    </div>
+
+
+                    <!-- SOCIAL LOGIN -->
+
+                    <div class="social-login">
+
+                        <a href="#"
+                           class="social-button">
+
+                            <i class="fa-brands fa-google google-icon"></i>
+
+                            Google
+
+                        </a>
+
+
+                        <a href="#"
+                           class="social-button">
+
+                            <i class="fa-brands fa-github github-icon"></i>
+
+                            GitHub
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- SIGN UP -->
+
+                    <p class="signup-text">
+
+                        Don't have an account?
+
+                        <a href="#">
+                            Create Account
+                        </a>
+
+                    </p>
+
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+        <div class="social-icons">
+
+            <a href="#">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-brands fa-github"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-brands fa-facebook-f"></i>
+            </a>
+
+        </div>
+
+        <p>
+            © 2026 Nova Login. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
